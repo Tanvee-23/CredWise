@@ -19,18 +19,19 @@ public class Type_installment {
         return sc.nextInt();
     }
 	
-	public static void createInstallment() throws SQLException {
+	public static Installments createInstallment() throws SQLException {
 		
 		Scanner sc=new Scanner(System.in);
 		int choice=getChoice(sc);
 
 		switch(choice) {
-			case 2 ->
-				Single_installments.createLoan();
-			case 3 ->
-				Multi_installments.createLoan();
-			default ->
-				System.out.println("Wrong Choice Entered");
+			case 2 :
+				 return new Single_installments();
+			case 3 :
+				 return new Multi_installments();
+			default :
+				System.out.println("Invalid Choice");
+				return null;
 		}
 	}
 }

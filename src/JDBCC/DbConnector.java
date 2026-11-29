@@ -6,25 +6,30 @@ import java.sql.SQLException;
 
 public class DbConnector {
 	
-	private static Connection con=null;
+	private Connection con;
+	private static DbConnector instance = null;
 	
-	private DbConnector() {
-	}
+	private DbConnector() throws SQLException{
+		con = DriverManager.getConnection(
+		        "jdbc:mysql://localhost:3306/javas_project",
+		        "root",
+		        "Goyal@2323"
+		    );
 
-	public static synchronized void connectToMySQL() throws SQLException {
-		try {
-			if(con==null) {
-				con=DriverManager.getConnection("jdbc:mysql://localhost:3306/javas_project", "root", "Goyal@2323");
-			}
-			System.out.println("Database Connected Succcessfully");
-		}
-		catch(Exception e) {
-			e.printStackTrace();
-		}
+		System.out.println("Database Connected Successfully");
 	}
 	
-	public static synchronized Connection getInstance() throws SQLException {
-		return con;
+	public static synchronized DbConnector getInstance() throws SQLException {
+
+	    if(instance == null) {
+	        instance = new DbConnector();
+	    }
+
+	    return instance;
 	}
+	
+	public Connection getConnection() {
+        return con;
+    }
 	
 }

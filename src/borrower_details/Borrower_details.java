@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.util.Scanner;
 
 import JDBCC.DbConnector;
+import factory_funcs.Installments;
 
 public class Borrower_details {
 	
@@ -53,35 +54,49 @@ public class Borrower_details {
 	    System.out.print("Enter Additional Information : ");
 	    String info = sc.nextLine();
 
-	    System.out.println("============================================");
+	    Borrower borrower = new Borrower.Builder()
+	            .setName(name)
+	            .setAddress(address)
+	            .setCity(city)
+	            .setMobile(mobile)
+	            .setDob(dob)
+	            .setAltContact(alt_contact)
+	            .setGuarantorName(guarantor_name)
+	            .setContact(contact)
+	            .setOccupation(occupation)
+	            .setAnnualIncome(annual_income)
+	            .setWorkAdd(work_add)
+	            .setInfo(info)
+	            .build();
 
-        Connection con=DbConnector.getInstance();
+	    Connection con = DbConnector.getInstance().getConnection();
         PreparedStatement pst=con.prepareStatement("insert into borrower_details values(?,?,?,?,?,?,?,?,?,?,?,?)");
-        pst.setString(1,name);
-        pst.setString(2,address);
-        pst.setString(3,city);
-        pst.setString(4,alt_contact);
-        pst.setDate(5,dob);
-        pst.setString(6,mobile);
-        pst.setString(7,guarantor_name);
-        pst.setString(8,contact);
-        pst.setString(9,occupation);
-        pst.setString(10,annual_income);
-        pst.setString(11,work_add);
-        pst.setString(12,info);
+        pst.setString(1, borrower.getName());
+        pst.setString(2, borrower.getAddress());
+        pst.setString(3, borrower.getCity());
+        pst.setString(4, borrower.getAltContact());
+        pst.setDate(5, borrower.getDob());
+        pst.setString(6, borrower.getMobile());
+        pst.setString(7, borrower.getGuarantorName());
+        pst.setString(8, borrower.getContact());
+        pst.setString(9, borrower.getOccupation());
+        pst.setString(10, borrower.getAnnualIncome());
+        pst.setString(11, borrower.getWorkAdd());
+        pst.setString(12, borrower.getInfo());
         
         pst.executeUpdate();
 
         System.out.println("Borrower Details Saved Successfully!");
         
-        sc.close();
-        
-        factory_funcs.Type_installment.createInstallment();
+        Installments obj=factory_funcs.Type_installment.createInstallment();
+        if(obj!=null) {
+        	obj.createLoan();
+        }
 	}
 	
 	public static void show_all_borrowers() throws SQLException {
 		
-		Connection con=DbConnector.getInstance();
+		Connection con = DbConnector.getInstance().getConnection();
 		PreparedStatement pst = con.prepareStatement("select * from borrower_details");
         ResultSet table = pst.executeQuery();
         

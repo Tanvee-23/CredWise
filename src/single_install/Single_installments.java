@@ -12,7 +12,9 @@ import factory_funcs.Installments;
 public class Single_installments implements Installments{
 	
 	public static void updateExistingLoan() throws SQLException {
-		Connection con=DbConnector.getInstance();
+		
+		Connection con = DbConnector.getInstance().getConnection();
+		
 		 System.out.println("Write the Mobile Number :-");
 		 Scanner sc = new Scanner(System.in);
 		 String mobile= sc.nextLine();
@@ -38,7 +40,8 @@ public class Single_installments implements Installments{
 	 }
 	
 	public static void saveLoan(String mobile,int amt_given,LocalDate dob,LocalDate dor,int interest,String collatoralType,String collatoralInformation,int time) throws SQLException {
-		Connection con=DbConnector.getInstance();
+		Connection con = DbConnector.getInstance().getConnection();
+		
 		String str="INSERT INTO single_installment (mobile, amt_given, dob, dor, interest, amt_to_be_return, collatoral_type, collatoral_information) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 		PreparedStatement pst=con.prepareStatement(str);
 		pst.setString(1,mobile);
@@ -59,7 +62,7 @@ public class Single_installments implements Installments{
 		con.close();
 	}
 	
-	public static void createLoan() throws SQLException {
+	public void createLoan() throws SQLException {
 		Scanner sc=new Scanner(System.in);
 		
 		System.out.println("Enter the mobile number: ");
@@ -80,6 +83,7 @@ public class Single_installments implements Installments{
 		 
 		 System.out.println("Enter the Collatoral Type: ");
 		 String collatoralType = sc.next();
+		 sc.nextLine();
 		 
 		 System.out.println("Enter the information for collatoral: ");
 		 String collatoralInformation=sc.nextLine();

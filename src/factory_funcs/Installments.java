@@ -1,8 +1,8 @@
 package factory_funcs;
 
+import java.sql.SQLException;
+
 public interface Installments {
 	
-	static void updateExistingLoan() {}
-	
-	static void createLoan() {}
+	void createLoan() throws SQLException;
 }
