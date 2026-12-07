@@ -32,4 +32,10 @@ public class DbConnector {
         return con;
     }
 	
+	public void closeConnection() throws SQLException {
+	    if (con != null && !con.isClosed()) {
+	        con.close();
+	    }
+	}
+	
 }

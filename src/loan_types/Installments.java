@@ -1,4 +1,4 @@
-package factory_funcs;
+package loan_types;
 
 import java.sql.SQLException;
 

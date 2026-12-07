@@ -3,8 +3,9 @@ package factory_funcs;
 import java.sql.SQLException;
 import java.util.Scanner;
 
-import multi_install.Multi_installments;
-import single_install.Single_installments;
+import loan_types.Installments;
+import loan_types.Multi_installments;
+import loan_types.Single_installments;
 
 public class Type_installment {
 	

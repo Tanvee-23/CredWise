@@ -1,11 +1,11 @@
-
-package borrower_details;
+package dto;
 
 import java.sql.Date;
 
-public class Borrower {
 
-    private String name;
+public class BorrowerDTO {
+
+	private String name;
     private String address;
     private String city;
     private String mobile;
@@ -19,7 +19,7 @@ public class Borrower {
     private String info;
 
     // Private constructor
-    private Borrower(Builder b) {
+    private BorrowerDTO(Builder b) {
         this.name = b.name;
         this.address = b.address;
         this.city = b.city;
@@ -110,8 +110,8 @@ public class Borrower {
             return this;
         }
 
-        public Borrower build() {
-            return new Borrower(this);
+        public BorrowerDTO build() {
+            return new BorrowerDTO(this);
         }
     }
 
@@ -128,4 +128,7 @@ public class Borrower {
     public String getAnnualIncome() { return annual_income; }
     public String getWorkAdd() { return work_add; }
     public String getInfo() { return info; }
+
+	
+	
 }
